@@ -274,7 +274,7 @@ var REMEDIOS = [
   { id: 'f2',           periodo: 'manha',  nome: 'CoQ10 + B12',     dose: '2 cáps no café', inicio: '2026-11-13', fim: '2026-12-12' },
 
   { id: 'enz-almoco',   periodo: 'almoco', nome: 'Enzimas',         dose: 'Início do almoço', inicio: '2026-11-13', fim: '2026-12-12' },
-  { id: 'roacutan',     periodo: 'almoco', nome: 'Roacutan',        dose: 'Com o almoço', inicio: '2026-10-21', pausa: { de: '2026-11-22', volta: '2027-02-21' } },
+  { id: 'roacutan',     periodo: 'almoco', nome: 'Roacutan',        dose: 'Com o almoço', inicio: '2026-12-07', historico: '1º ciclo: 21/10 a 21/11 (32 dias)' },
   { id: 'aciclovir',    periodo: 'almoco', nome: 'Aciclovir',       dose: '200 mg 1x ao dia', inicio: '2026-08-16', aprox: true, fimCiclo: '2027-01-02', fase: 'Fase 3', faseDe: '2026-10-30', ate: '2026-12-03' },
   { id: 'aciclovir', periodo: 'almoco', nome: 'Aciclovir',       dose: '200 mg 3x/semana', dias: [1, 3, 5], inicio: '2026-08-16', aprox: true, fimCiclo: '2027-01-02', fase: 'Fase 4', faseDe: '2026-12-04', de: '2026-12-04', ate: '2027-01-02' },
   { id: 'f3',           periodo: 'almoco', nome: 'Vitamina D + K2', dose: '1 cápsula', inicio: '2026-11-13', fim: '2026-12-12' },
@@ -770,7 +770,7 @@ function openHistory() {
     if (seen[med.nome] || !inRange(med, now)) continue;
     seen[med.nome] = 1;
     t = med.fase ? faseInfo(med, now) : treatDay(med, now);
-    html += '<tr><td class="l">' + esc(med.nome) + '</td><td>' + (med.inicio ? (med.aprox ? '~' : '') + fmtData(med.inicio) : '<span class="n">a definir</span>') +
+    html += '<tr><td class="l">' + esc(med.nome) + (med.historico ? '<br><small>' + esc(med.historico) + '</small>' : '') + '</td><td>' + (med.inicio ? (med.aprox ? '~' : '') + fmtData(med.inicio) : '<span class="n">a definir</span>') +
       '</td><td>' + (t || '–') + '</td><td>' + (isPaused(med, now) ? 'pausa até ~' + fmtData(med.pausa.volta) : (med.fimCiclo ? '~' + fmtData(med.fimCiclo) : (med.fim ? fmtData(med.fim) : '–'))) + '</td></tr>';
   }
   html += '</table></div>';
